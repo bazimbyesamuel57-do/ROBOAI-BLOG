@@ -126,16 +126,13 @@ ROBOAI is a tech blog that focuses on Robotics and AI trends and information. It
 - View both published and draft posts on the post detail page where drafts are only visible to an admin.
 
 ## TECH STACK
-TECH STACK | LAYER	TECHNOLOGY	NOTES
-Backend	PHP 8.0.30 	•	Use PHP version 8.0 or higher.
-Database	MySQL/MariaDB via XAMPP	•	Managed with phpMyAdmin.
-•	MariaDB bundled with XAMPP.
-Server	Apache via XAMPP	•	Apache/XAMPP used as the local server. HTTPS with XAMPP’s self-signed certificate
-File storage	File system	•	Images stored on the server file system
-Frontend	Server rendering with PHP plus JavaScript	•	The calendar and slideshow are built manually with JavaScript and PHP.
-•	The post cards rendered by PHP from database queries.
-•	Load comments with the Fetch API (AJAX)
-Styling	Bootstrap plus custom CSS	•	The website requires internet to load Bootstrap 5.0.2  from a CDN.
+|TECH STACK LAYER |TECHNOLOGY  | NOTES |
+|Backend | PHP 8.0.30 |• Use PHP version 8.0 or higher.|
+|Database | MySQL/MariaDB via XAMPP |•Managed with phpMyAdmin. • MariaDB bundled with XAMPP.|
+|Server	Apache via XAMPP | • Apache/XAMPP used as the local server. HTTPS with XAMPP’s self-signed certificate|
+|File storage | File system  | • Images stored on the server file system |
+|Frontend|Server rendering with PHP plus JavaScript | • The calendar and slideshow are built manually with JavaScript and PHP. • The post cards rendered by PHP from database queries. • Load comments with the Fetch API (AJAX)|
+|Styling | Bootstrap plus custom CSS | • The website requires internet to load Bootstrap 5.0.2  from a CDN.|
 
 Since this was my first web application, I preferred using plain PHP over a framework. I wanted to learn the fundamentals such as sessions, SQL, escaping and form handling first. This was simple to follow, with every step visible and easy to understand. This approach means repeated code between pages, no routing and security handled by hand. In addition, there was no need for a separate API for a content site. For example, the comment feature uses Fetch API, but everything else reloads the page. In the future, I plan to try a framework such as Laravel and to add local Bootstrap files for the pages.
 
@@ -218,16 +215,16 @@ Output: User text is escaped, with htmlspecialchars , and comments are inserted 
 
 ## CALLENGES AND SOLUTIONS
 
-Challenge	 Cause	             Solution
-Images and links broke after moving pages into admin/	Relative paths resolved against the new folder	Root-relative URLs for display (/ROBOAI/images/… ), ../ for disk paths and public links 
-Login accepted any password, and passwords were stored as plain text	The first version never compared the password	password_hash() when registering, password_verify() at login, prepared statements used.
-Forms did nothing when submitted	The submit button had no name, so isset($_POST['submit']) was never true.	Added name=“submit”.
-The comment AJAX call returned a page instead of JSON	The X-Requested-With header differed from what PHP checked	Used the exact header X-Requested-With: XMLHttpRequest on both sides
-“Read more” repeated the same comments	The offset never changed	The offset is the live number of comments on the page
-Admin pages were still visible after logout, using the back button	Some Logout links pointed to the login page, and Edge restored pages from its cache	All links go to admin_logout.php , auth.php sends no-cache headers, and a script reloads cached pages through the nocache.js.
-Admins could not see drafts, and a draft could be reached by guessing its ID.	AND / OR precedence in the SQL and a wrong bound admin flag	Parentheses, a numeric flag, and a published check in load_comments.php and script.php before the INSERT
-The session cookie was not removed correctly on logout	The cookie settings used an empty array key ($p['']) instead of $p['secure']	Used $p['secure'] , and set the same cookie parameters before session_start() on every page that starts a session
-The first database backup never changed	A .sql file does not update by itself, the script wrote to another folder, and errors were invisible	Used backup_db.bat and restore_db.bat with cd /d “%~dp0“ , --databases and success or failure messages
+| Challenge	| Cause	|   Solution    |
+| Images and links broke after moving pages into admin/ |  Relative paths resolved against the new folder	|Root-relative URLs for display (/ROBOAI/images/… ), ../ for disk paths and public links |
+| Login accepted any password, and passwords were stored as plain text  | The first version never compared the password	| password_hash() when registering, password_verify() at login, prepared statements used. |
+| Forms did nothing when submitted    |   The submit button had no name, so isset($_POST['submit']) was never true.	| Added name=“submit”. |
+| The comment AJAX call returned a page instead of JSON	| The X-Requested-With header differed from what PHP checked    | Used the exact header X-Requested-With: XMLHttpRequest on both sides. |
+| “Read more” repeated the same comments    |   The offset never changed	| The offset is the live number of comments on the page |
+| Admin pages were still visible after logout, using the back button	| Some Logout links pointed to the login page, and Edge restored pages from its cache	| All links go to admin_logout.php , auth.php sends no-cache headers, and a script reloads cached pages through the nocache.js. |
+| Admins could not see drafts, and a draft could be reached by guessing its ID.	| AND / OR precedence in the SQL and a wrong bound admin flag	| Parentheses, a numeric flag, and a published check in load_comments.php and script.php before the INSERT |
+| The session cookie was not removed correctly on logout	| The cookie settings used an empty array key ($p['']) instead of ($p['secure'])	| Used $p['secure'] , and set the same cookie parameters before session_start() on every page that starts a session |
+| The first database backup never changed	| A .sql file does not update by itself, the script wrote to another folder, and errors were invisible	| Used backup_db.bat and restore_db.bat with cd /d "%~dp0" , --databases and success or failure messages |
 
 ## KNOWN LIMITATIONS
 1.	No password reset or password change for admin accounts. I plan to try it as a future improvement.
