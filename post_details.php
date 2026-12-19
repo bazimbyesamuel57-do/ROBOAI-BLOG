@@ -1,6 +1,11 @@
 <?php
 
 if (isset($_COOKIE[session_name()]) && session_status() == PHP_SESSION_NONE) {
+    session_set_cookie_params([
+        'httponly' => true,
+        'secure' => !empty($_SERVER['HTTPS']),
+        'samesite' => 'Lax',
+    ]);
     session_start();
 } 
 $isAdmin = isset($_SESSION['admin_id']);
@@ -40,12 +45,15 @@ if ($isDraft || $isAdmin) {
     header('Cache-control: no-store');
 }
 
-// escape the text before printing it
+// escape the text before printing it and highlighting subheadings with ##
 $title =htmlspecialchars($post['title']);
 $author = htmlspecialchars($post['author_name']);
 $date = htmlspecialchars($post['published_on']);
 $media = htmlspecialchars($post['media']);
-$content = nl2br(htmlspecialchars($post['content']));
+$content = htmlspecialchars($post['content']);
+$content = preg_replace('/^[ \t]*##[ \t]+(.+?)[ \t]*\r?$/m', '<h3>$1</h3>', $content);
+$content = nl2br($content);
+$content = preg_replace('#(</h3>)\s*<br />#', '$1', $content);
 $author_bio =htmlspecialchars($post['author_bio'] ?? '');
 $author_image = htmlspecialchars($post['author_image'] ?? '');
 

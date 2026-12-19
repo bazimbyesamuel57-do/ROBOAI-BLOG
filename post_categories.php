@@ -18,22 +18,33 @@ IF (!$catResult) {
 
 //  THE WHERE CLAUSE
 $where = "WHERE p.status ='published'";
+$types = "";
+$params = [];
 
 if ($categoryFilter > 0) {
-    $where .= " AND p.category_id = " . (int)$categoryFilter;
+    $where .= " AND p.category_id = ?";
+    $types .= "i";
+    $params[] = $categoryFilter;
 }
 if ($search !== '') {
-    $safe = mysqli_real_escape_string($conn, $search);
-    $where .= " AND (p.title LIKE '%$safe%' OR p.excerpt LIKE '%$safe%')";
+    $where .= " AND (p.title LIKE ? OR p.excerpt LIKE ?)";
+    $types .= "ss";
+    $like = "%" . $search . "%";
+    $params[] = $like;
+    $params[] = $like;
 }
 
 //counting of total matching posts
-$countResult = mysqli_query($conn,
+$countStmt = mysqli_prepare($conn,
                     "SELECT COUNT(*) AS total FROM posts p $where");
-if (!$countResult) {
+if (!$countStmt) {
     die("count query failed: " . mysqli_error($conn));
 }
-$totalPosts = (int)mysqli_fetch_assoc($countResult) ['total']; 
+if ($types != '') {
+    mysqli_stmt_bind_param($countStmt, $types, ...$params);
+}
+mysqli_stmt_execute($countStmt);
+$totalPosts = (int)mysqli_fetch_assoc(mysqli_stmt_get_result($countStmt))['total']; 
 $totalPages = $totalPosts > 0 ? (int)ceil($totalPosts / $perPage) : 1;
 $page = min($page, $totalPages);
 $offset = ($page - 1) * $perPage;
@@ -44,13 +55,17 @@ $sql = "SELECT p.post_id, p.title, p.excerpt, p.author_name, p.published_on, c.c
         LEFT JOIN categories c ON p.category_id = c.category_id
         $where
         ORDER BY p.published_on DESC
-        LIMIT $perPage OFFSET $offset";
+        LIMIT ? OFFSET ?";
 
-$result = mysqli_query($conn, $sql);
-if (!$result) {
+$stmt = mysqli_prepare($conn, $sql);
+if (!$stmt) {
     die("Query failed: " . mysqli_error($conn));
 }
-$posts = mysqli_fetch_all($result, MYSQLI_ASSOC);
+$types2 = $types . "ii";
+$params2 = array_merge($params, [$perPage, $offset]);
+mysqli_stmt_bind_param($stmt, $types2, ...$params2);
+mysqli_stmt_execute($stmt);
+$posts = mysqli_fetch_all(mysqli_stmt_get_result($stmt), MYSQLI_ASSOC);
 
 //BUILD URL KEEPING AL FILTERS
 function pageUrl(int $p, int $cat, string$q) {

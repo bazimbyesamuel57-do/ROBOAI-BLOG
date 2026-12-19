@@ -14,9 +14,15 @@ if (!$conn ) {
     die("Connection failed: " . mysqli_connect_error());
 
 }
+//https session
+session_set_cookie_params([
+    'httponly' => true,
+    'secure' => !empty($_SERVER['HTTPS']),
+    'samesite' => 'Lax',
+]);
 
-
-session_start(); // starting the session
+// starting the session
+session_start(); 
 $error = '';
 
 //submitting the form

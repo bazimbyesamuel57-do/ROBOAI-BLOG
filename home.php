@@ -28,16 +28,15 @@ $slideCount =count($slides);
 
 
 // card(3)
-//only fetched when there are more than 4 leaving the 4 in the slides and show the next 3 posts 
-$cards = [];
-$cardCount = 0;
+//next three posts 
 
-if ($totalPosts > 4) {
-    $cardsql = "SELECT post_id, title, media, excerpt, author_name, published_on
-                FROM posts
-                WHERE status = 'published'
-                ORDER BY published_on DESC
-                LIMIT 3 OFFSET 4";
+$slideIds = array_map('intval', array_column($slides, 'post_id'));
+$excludeSql = $slideCount > 0 ? "AND post_id NOT IN (" . implode(',', $slideIds) . ")" : "";
+$cardsql = "SELECT post_id, title, media, excerpt, author_name, published_on
+            FROM posts
+            WHERE status = 'published' $excludeSql
+            ORDER BY published_on DESC
+            LIMIT 3";
 
     $cardResult = mysqli_query ($conn, $cardsql);
     if (!$cardResult) {
@@ -45,7 +44,7 @@ if ($totalPosts > 4) {
     }
     $cards = mysqli_fetch_all($cardResult, MYSQLI_ASSOC);
     $cardCount = count($cards); // number of of post cards(1, 2, or 3 )
-}
+
 
 ?>
 
@@ -151,7 +150,7 @@ if ($totalPosts > 4) {
                     
 
                     <!-- Post cards (appear when there is more than 4 posts-->
-                    <?php if ($totalPosts > 4 && $cardCount > 0): ?>
+                    <?php if ($cardCount > 0): ?>
 
                         <section class="mt-4">
                             <div class="row row-cols-1 row-cols-md-3 g-3">
@@ -240,8 +239,15 @@ if ($totalPosts > 4) {
                     dots[slideIndex - 1].className += " active";
  
             }
-            //auto slide every 2 seconds
-            setInterval(() => plusSlides(1), 5000);
+            //auto slide every 5 seconds
+            const box = document.querySelector('.slideshow-container');
+            let timer = setInterval(() => plusSlides(1), 5000);
+            if (box) {
+                box.addEventListener('mouseenter', () => clearInterval(timer));
+                box.addEventListener('mouseleave', () => {
+                    timer = setInterval(() => plusSlides(1), 5000);
+                });
+            }
         </script>
     </body>
 </html>

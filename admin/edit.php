@@ -211,7 +211,8 @@ if (isset($_POST['submit'])) {
                 </div>
                 <div class="mb-3">
                     <label class="form-label">Post content</label>
-                    <textarea class="form-control" rows="4" name="content" placeholder="write the post content here!" required><?php echo htmlspecialchars($post['content']); ?></textarea>
+                    <div class="form-text mb-1">Tip: start a line with <code>##</code> to make a subheading.</div>
+                    <textarea class="form-control" rows="9" name="content" placeholder="write the post content here!" required><?php echo htmlspecialchars($post['content']); ?></textarea>
                 </div>
                 <div class="mb-3">
                     <label class="form-label">Choose Author</label>

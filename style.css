@@ -606,6 +606,12 @@ div {
     flex: 1 1 200px;
 }
 
-
+.post-body h3 {
+    margin-top: 1.5rem;
+    font-weight: 700;
+    color: #0d6efd;
+    /* border-left: 4px solid #0d6efd; */
+    padding-left: 10px;
+}
 
 
