@@ -44,6 +44,30 @@ The blog targets developers, computer scientists, students and researchers.
 | Styling | Bootstrap + custom CSS |
 | File Storage | Server File System (uploaded images) |
 
+## Project structure
+ROBOAI/
+├── home.php, post_categories.php, post_details.php
+├── contact.php, about_us.html
+├── script.php, load_comments.php   (comments with AJAX)
+├── connect.php                     (database connection)
+├── style.css
+├── .htaccess                       (redirects HTTP to HTTPS)
+├── README.md
+├── roboai_db/
+│   ├── backup_db.bat, restore_db.bat
+│   ├── roboai_blog_db.sql             (first export)
+│   └── roboai_db/
+│       └── database.sql             (latest backup, import this one)
+├── images/
+│   ├── authors/                    (author photos)
+│   └── ...                         (post images, logo)
+└── admin/
+    ├── admin_login.php, admin_logout.php, auth.php
+    ├── admin_dashboard.php, admin_posts.php, admin_contactfeed.php
+    ├── create.php, edit.php, delete.php
+    ├── add_author.php, admin_register.php
+    └── admin.css, nocache.js
+
 ## Security
 - Single hard-coded admin account (no user registration)
 - Admin password stored hashed in server-side config
