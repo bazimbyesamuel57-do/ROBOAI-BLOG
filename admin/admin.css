@@ -547,6 +547,7 @@ body.create {
 /* admin_login */
 body.admin_login {
   box-sizing: inherit;
+
 }
 
 .log-content {
@@ -558,6 +559,7 @@ body.admin_login {
   height: auto;
   max-height: 200px;
 }
+
 
 
 

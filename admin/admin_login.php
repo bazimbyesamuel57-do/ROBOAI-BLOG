@@ -60,7 +60,7 @@ if(isset($_POST['submit'])){
         <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM" crossorigin="anonymous"></script>
         <link href="admin.css" rel="stylesheet">
     </head>
-    <body>
+    <body class="admin_login">
 
         <header>
              <div class="log-content">
@@ -69,7 +69,7 @@ if(isset($_POST['submit'])){
                 </p>
             </div>
         </header>
-        <div class="container mb-5" style="max-width: 350px;">
+        <div class="container mb-5" style="max-width: 350px; background-color:azure;">
             <?php
             if (isset($_GET['registered'])) {
                 echo '<p style="color:green;">Account Created. Please log in.</p>';
@@ -79,9 +79,9 @@ if(isset($_POST['submit'])){
             }
             ?>
 
-        <div class="mb-3">
-            <h1 style="text-align:center; margin-top: 10px; margin-bottom: 20px">Admin Login</h1>
-        </div>
+            <div class="mb-3">
+                <h1 style="text-align:center; margin-top: 10px; margin-bottom: 20px">Admin Login</h1>
+            </div>
 
             <form action="admin_login.php" method="POST">
                  <div class="mb-3">

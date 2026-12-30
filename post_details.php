@@ -148,6 +148,8 @@ $author_image = htmlspecialchars($post['author_image'] ?? '');
                             'name_long' => 'Name must be 30 characters or less.',
                             'comment_long' => 'Comment must be 1000 characters or less.',
                             'bad_email' => 'Please enter a valid email address.',
+                            'unavailable'  => 'Post not available.',
+                            'failed'       => 'Could not save your comment. Please try again.'
                         ];
 
                         if ((isset($_GET['error'])) && isset($messages[$_GET['error']])) {
@@ -251,7 +253,7 @@ $author_image = htmlspecialchars($post['author_image'] ?? '');
                 const res = await fetch('script.php', {
                     method: 'POST',
                     body: new FormData(form),
-                    headers: {'X-Requested-with': 'XMLHttpRequest'}
+                    headers: {'X-Requested-With': 'XMLHttpRequest'}
                 });
                 // read php's JSON
                 const data = await res.json();
