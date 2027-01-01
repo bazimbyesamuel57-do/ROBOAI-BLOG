@@ -43,6 +43,7 @@ The blog targets developers, computer scientists, students and researchers.
 | Frontend | Server-Side Rendering (PHP renders HTML) |
 | Styling | Bootstrap + custom CSS |
 | File Storage | Server File System (uploaded images) |
+Used plain text as a design Choice.
 
 
 ## Security
